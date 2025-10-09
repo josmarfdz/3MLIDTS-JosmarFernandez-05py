@@ -3,6 +3,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import re
+import mysql.connector
 
 def guardar_datos():
     # Obtener los datos de los campos
