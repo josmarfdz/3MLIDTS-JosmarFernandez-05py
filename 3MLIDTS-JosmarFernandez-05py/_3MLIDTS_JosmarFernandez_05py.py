@@ -1,42 +1,58 @@
-# @author: ygbal
-
+import string
 import tkinter as tk
 from tkinter import messagebox
 import re
 import mysql.connector
 
+
+def insertar(nombres, apellidos, telefono, estatura, edad, genero):
+    try:
+        conexion = mysql.connector.Connect(
+            host="localhost",
+            user="root",
+            password="SyecMed&c1000",
+            database="formulario3m",
+            port=3306
+            )
+
+        cursor = conexion.cursor()
+        stringQuery = "INSERT INTO registro_usuarios(nombre, apellidos, tel, estatura, edad, genero) VALUES(%s,%s,%s,%s,%s,%s)"
+        valores = nombres, apellidos, telefono, estatura, edad, genero
+        cursor.execute(stringQuery, valores)
+        conexion.commit()
+        conexion.close()
+        messagebox.showinfo("Insercion correcta a la base de datos", "Los datos fueron guardados")
+    except mysql.connector.Error as err:
+        messagebox.showerror("ERROR DE CONEXION A LA BASE DE DATOS", f"El error encontrado es: {err}")
+
 def guardar_datos():
-    # Obtener los datos de los campos
     nombres = entry_nombres.get()
     apellidos = entry_apellidos.get()
     edad = entry_edad.get()
     estatura = entry_estatura.get()
     telefono = entry_telefono.get()
-    
-    # Obtener el genero seleccionado
+
     genero = ""
     if var_genero.get() == 1:
         genero = "Hombre"
     elif var_genero.get() == 2:
         genero = "Mujer"
-    
-    # Validar que los campos tengan el formato correcto
+
     if (es_entero_valido(edad) and es_decimal_valido(estatura) and 
         es_entero_valido_de_10_digitos(telefono) and es_texto_valido(nombres) and es_texto_valido(apellidos)):
-        # Crear una cadena con los datos
+
         datos = f"Nombres: {nombres}\nApellidos: {apellidos}\nEdad: {edad} anios\nEstatura: {estatura} cm\nTelefono: {telefono}\nGenero: {genero}"
-        
-        # Guardar los datos en un archivo de texto
+
         with open("datos.txt", "a") as archivo:
             archivo.write(datos + "\n\n")
-        
-        # Mostrar un mensaje con los datos capturados
+
         messagebox.showinfo("Informacion", "Datos guardados con exito:\n\n" + datos)
-        
-        # Limpiar los controles despues de guardar
+
         limpiar_campos()
     else:
         messagebox.showerror("Error", "Por favor, ingrese datos validos en los campos.")
+
+    insertar(nombres, apellidos, telefono, estatura, edad, genero)
 
 def limpiar_campos():
     entry_nombres.delete(0, tk.END)
@@ -66,15 +82,11 @@ def es_entero_valido_de_10_digitos(valor):
 def es_texto_valido(valor):
     return bool(re.match("^[a-zA-Z\s]+$", valor))
 
-# Crear la ventana principal
 ventana = tk.Tk()
 ventana.title("Formulario")
-ventana.geometry("200x500")
 
-# Crear variables para los RadioButtons
 var_genero = tk.IntVar()
 
-# Crear etiquetas y campos de entrada
 label_nombres = tk.Label(ventana, text="Nombres:")
 label_nombres.pack()
 entry_nombres = tk.Entry(ventana)
@@ -109,13 +121,10 @@ rb_hombre.pack()
 rb_mujer = tk.Radiobutton(ventana, text="Mujer", variable=var_genero, value=2)
 rb_mujer.pack()
 
-# Boton para guardar datos
 btn_guardar = tk.Button(ventana, text="Guardar", command=guardar_datos)
 btn_guardar.pack()
 
-# Boton para borrar campos
 btn_borrar = tk.Button(ventana, text="Borrar Campos", command=limpiar_campos)
 btn_borrar.pack()
 
-# Iniciar la aplicacion
 ventana.mainloop()
