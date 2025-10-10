@@ -10,14 +10,14 @@ def insertar(nombres, apellidos, telefono, estatura, edad, genero):
         conexion = mysql.connector.Connect(
             host="localhost",
             user="root",
-            password="SyecMed&c1000",
+            password="1234++",
             database="formulario3m",
             port=3306
             )
 
         cursor = conexion.cursor()
-        stringQuery = "INSERT INTO registro_usuarios(nombre, apellidos, tel, estatura, edad, genero) VALUES(%s,%s,%s,%s,%s,%s)"
-        valores = nombres, apellidos, telefono, estatura, edad, genero
+        stringQuery = "INSERT INTO registro_usuarios(nombre, apellidos, estatura, edad, telefono, genero) VALUES(%s,%s,%s,%s,%s,%s)"
+        valores = nombres, apellidos, estatura, edad, telefono, genero
         cursor.execute(stringQuery, valores)
         conexion.commit()
         conexion.close()
@@ -84,6 +84,7 @@ def es_texto_valido(valor):
 
 ventana = tk.Tk()
 ventana.title("Formulario")
+ventana.geometry("250x500")
 
 var_genero = tk.IntVar()
 

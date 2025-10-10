@@ -1,0 +1,21 @@
+Nombres: Josmar Samuel
+Apellidos: Fernandez Perez
+Edad: 19 anios
+Estatura: 175 cm
+Telefono: 9631451107
+Genero: Hombre
+
+Nombres: Josmar Samuel
+Apellidos: Fernandez Perez
+Edad: 19 anios
+Estatura: 175 cm
+Telefono: 9631451107
+Genero: Hombre
+
+Nombres: Josmar Samuel
+Apellidos: Fernandez Perez
+Edad: 19 anios
+Estatura: 175 cm
+Telefono: 9631451107
+Genero: Hombre
+
